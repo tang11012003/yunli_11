@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<!-- index.html 直接使用 jianli.html 的完整内容，保证界面一致 -->
+<html class="dark" lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>唐宛丽 - 产品经理 / AI产品经理 简历</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: "#101217",
+                        surface: "#171b23",
+                        "surface-high": "#1e2430",
+                        text: "#e8edf7",
+                        subtext: "#a8b3c7",
+                        border: "#2a3240",
+                        primary: "#44f8b2"
+                    },
+                    fontFamily: {
+                        headline: ["Inter"],
+                        body: ["Inter"],
+                        label: ["Space Grotesk"]
+                    },
+                    borderRadius: { "2xl": "1rem" }
+                }
+            }
+        };
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .scanline-grid {
+            background-image: linear-gradient(to right, rgba(68, 248, 178, 0.06) 1px, transparent 1px);
+            background-size: 38px 100%;
+        }
+
+        /* 屏幕上不显示打印版简历，只在打印时用 */
+        #resume-content {
+            display: none;
+        }
+
+        @media print {
+            /* 打印时隐藏整页 UI，只显示简历正文 */
+            nav,
+            main,
+            footer {
+                display: none !important;
+            }
+
+            body {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                color: #111827 !important;
+                font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            }
+
+            /* 整体版式：偏简历风 */
+            #resume-content {
+                display: block !important;
+                max-width: 210mm !important;
+                margin: 0 auto !important;
+                padding: 10mm 16mm !important;
+                line-height: 1.8;
+                font-size: 14px;
+            }
+
+            #resume-content h1 {
+                font-size: 26px;
+                font-weight: 800;
+                margin: 0 0 6px 0;
+            }
+
+            #resume-content h2 {
+                font-size: 17px;
+                font-weight: 700;
+                margin: 4px 0 2px 0;
+            }
+
+            #resume-content h3 {
+                font-size: 15px;
+                font-weight: 700;
+                margin: 3px 0 1px 0;
+            }
+
+            #resume-content p,
+            #resume-content li {
+                font-size: 14px;
+                color: #111827;
+            }
+
+            #resume-content ul {
+                margin: 0 0 2px 1.2em;
+                padding: 0;
+            }
+
+            #resume-content strong {
+                font-weight: 600;
+            }
+
+            #resume-content header {
+                border-bottom: 1px solid #e5e7eb;
+                padding-bottom: 6px;
+                margin-bottom: 8px;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            /* 允许段落和列表在页面之间自然换页，避免出现大块空白 */
+            #resume-content section,
+            #resume-content article,
+            #resume-content ul {
+                break-inside: auto;
+                page-break-inside: auto;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-background font-body text-text selection:bg-primary selection:text-black">
+<!-- 顶部导航：首页 / 工作经历 / 项目经历 / 联系我 -->
+<nav class="fixed top-0 z-50 w-full border-b border-border/80 bg-[#0b0d12]/85 backdrop-blur-xl">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+        <a class="text-lg font-black tracking-tight text-primary" href="#home">TANG_WANLI</a>
+        <div class="flex items-center gap-8">
+            <a class="text-sm text-subtext hover:text-text transition-colors" href="#home">首页</a>
+            <a class="text-sm text-subtext hover:text-text transition-colors" href="#work">工作经历</a>
+            <a class="text-sm text-subtext hover:text-text transition-colors" href="#projects">项目经历</a>
+            <a class="text-sm text-subtext hover:text-text transition-colors" href="#contact">联系我</a>
+        </div>
+        <button id="resume-download"
+                class="rounded bg-gradient-to-r from-[#35f0a7] to-[#87ffd8] px-4 py-2 text-sm font-bold text-black hover:opacity-90">
+            简历下载
+        </button>
+    </div>
+</nav>
+
+<main class="pt-16">
+    <!-- 首页 -->
+    <section id="home" class="scanline-grid px-6 py-16">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 lg:grid-cols-12">
+            <div class="lg:col-span-8">
+                <div class="mb-6 inline-flex items-center gap-2 bg-surface-high px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-primary">
+                    Product Manager / AI Product Manager
+                </div>
+                <h1 class="font-headline text-5xl font-black tracking-tighter md:text-7xl">
+                    唐宛丽
+                    <span class="mt-2 block bg-gradient-to-r from-[#35f0a7] via-[#87ffd8] to-[#a3f2ff] bg-clip-text text-3xl text-transparent md:text-5xl">
+                        产品经理 · AI产品经理
+                    </span>
+                </h1>
+                <p class="mt-6 max-w-2xl text-lg leading-relaxed text-subtext">
+                    具备从 0 到 1 独立完成产品全生命周期能力，深耕 AI 应用层落地与 C 端用户体验，
+                    将模型能力转化为可验证、可增长的产品方案。
+                </p>
+
+                <div class="mt-8 flex flex-wrap gap-3 text-sm text-subtext">
+                    <span class="border border-border bg-surface-high/30 px-3 py-2 rounded-2xl">电话：18758556513</span>
+                    <span class="border border-border bg-surface-high/30 px-3 py-2 rounded-2xl">邮箱：tangyunlizb@gmail.com</span>
+                    <span class="border border-border bg-surface-high/30 px-3 py-2 rounded-2xl">工作经验：1年以内</span>
+                    <span class="border border-border bg-surface-high/30 px-3 py-2 rounded-2xl">学历：本科</span>
+                </div>
+
+                <div class="mt-10">
+                    <h2 class="text-lg font-black tracking-tight">个人总结</h2>
+                    <ul class="mt-3 space-y-2 text-sm leading-7 text-subtext">
+                        <li><span class="text-text font-semibold">产品核心能力：</span>从 0 到 1 独立负责产品全生命周期；擅长需求洞察、PRD文档撰写、Axure高保真原型与交互逻辑规划。</li>
+                        <li><span class="text-text font-semibold">AI/AIGC产品实践：</span>深耕 AI 应用层落地，熟悉大模型能力边界；将能力转为解决痛点的高转化产品方案。</li>
+                        <li><span class="text-text font-semibold">复合技术背景：</span>技术支持与软件测试复合；理解底层架构与实现链路，保障产品高质量交付。</li>
+                        <li><span class="text-text font-semibold">用户导向思维：</span>对 C 端年轻用户体验敏感，能通过业务数据与反馈持续迭代优化。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lg:col-span-4 lg:block">
+                <div class="border border-border bg-surface p-6 rounded-2xl">
+                    <div class="text-xs uppercase tracking-[0.25em] text-primary">专业技能</div>
+                    <ul class="mt-4 space-y-2 text-sm text-subtext">
+                        <li>• 需求分析、PRD 撰写、竞品分析、业务流程梳理（XMind）</li>
+                        <li>• 高保真原型设计（Axure）、用户体验路径规划（CJM）</li>
+                        <li>• 微信小程序生态（云开发）、Coze 工作流搭建</li>
+                        <li>• Doubao / Claude 大模型 API 接入与 Prompt 调优、Cursor 辅助编程</li>
+                        <li>• Charles 抓包分析、接口联调（Apifox）、敏捷开发（Agile）</li>
+                    </ul>
+
+                    <div class="mt-6 border-t border-border/60 pt-5">
+                        <div class="text-xs uppercase tracking-[0.25em] text-primary">教育背景</div>
+                        <div class="mt-2 text-sm text-subtext">
+                            浙江外国语学院 · 计算机科学与技术（本科）<br/>
+                            2021.07 — 2025.06
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作经历 -->
+    <section id="work" class="px-6 py-14 bg-[#0c0f14]">
+        <div class="mx-auto max-w-7xl">
+            <div class="flex items-end justify-between gap-6">
+                <div>
+                    <div class="text-xs uppercase tracking-[0.3em] text-primary">Work Experience</div>
+                    <h2 class="mt-3 text-3xl font-black tracking-tight">工作经历</h2>
+                </div>
+                <div class="hidden md:block text-sm text-subtext">测试保障质量 · 产品协同推进落地</div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <article class="border border-border bg-surface p-6 rounded-2xl">
+                    <div class="text-xs uppercase tracking-[0.25em] text-primary">2024.11 — 2025.03</div>
+                    <h3 class="mt-2 text-lg font-bold">杭州海康威视数字技术股份有限公司 · 产品技术支持</h3>
+                    <ul class="mt-3 space-y-2 text-sm leading-7 text-subtext">
+                        <li>• 需求分析与PRD撰写：输出核心业务模块PRD，确保逻辑严密无遗漏。</li>
+                        <li>• 原型设计与跨部门协同：Axure 绘制功能原型，组织参与功能评审与跟进落地。</li>
+                        <li>• 体验驱动迭代：收集测试端与用户端反馈，提炼优化建议并推动体验升级。</li>
+                    </ul>
+                </article>
+
+                <article class="border border-border bg-surface p-6 rounded-2xl">
+                    <div class="text-xs uppercase tracking-[0.25em] text-primary">2025.06 — 2026.03</div>
+                    <h3 class="mt-2 text-lg font-bold">杭州睿择健康科技有限公司 · 软件测试</h3>
+                    <ul class="mt-3 space-y-2 text-sm leading-7 text-subtext">
+                        <li>• C 端产品体验把控：独立负责 H5 核心业务线，全链路验证激活/完善/购药/福利商城等关键旅程，保障高质量上线。</li>
+                        <li>• B 端复杂逻辑拆解：深入测试经营与运营后台管理系统（药品库、财务管理等核心模块），沉淀后台架构理解与严密业务逻辑推理能力。</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目经历 -->
+    <section id="projects" class="px-6 py-14">
+        <div class="mx-auto max-w-7xl">
+            <div class="flex items-end justify-between gap-6">
+                <div>
+                    <div class="text-xs uppercase tracking-[0.3em] text-primary">Project Experience</div>
+                    <h2 class="mt-3 text-3xl font-black tracking-tight">项目经历</h2>
+                </div>
+                <div class="hidden md:block text-sm text-subtext">AI 应用层落地与业务闭环</div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <article class="border border-border bg-surface p-6 rounded-2xl">
+                    <div class="text-xs uppercase tracking-[0.25em] text-primary">项目一</div>
+                    <h3 class="mt-2 text-lg font-bold">「解梦与卡罗牌」AI互动娱乐小程序</h3>
+                    <ul class="mt-3 space-y-2 text-sm leading-7 text-subtext">
+                        <li>• AI解梦（生图+解析）：设计“梦境描述 -> AI解析 -> 梦境重现”业务流，接入 Doubao-Seedream-3.0。</li>
+                        <li>• 卡罗牌 Chat Agent：通过 Prompt 赋予 AI 占卜师人设，支持抽牌并进行多轮自然语言互动。</li>
+                        <li>• 成果：UI规划到模型 API 选型测试再到核心功能跑通，验证 AIGC 在泛心理娱乐场景下的应用价值。</li>
+                    </ul>
+                </article>
+
+                <article class="border border-border bg-surface p-6 rounded-2xl">
+                    <div class="text-xs uppercase tracking-[0.25em] text-primary">项目二</div>
+                    <h3 class="mt-2 text-lg font-bold">“云陪伴”情感陪伴小程序</h3>
+                    <ul class="mt-3 space-y-2 text-sm leading-7 text-subtext">
+                        <li>• PRD与业务流规划：上传照片 -> 智能识别处理 -> 生成沉浸式陪伴页的极简体验。</li>
+                        <li>• AI差异化动态：人脸/风景识别驱动眨眼微表情、云朵流动与光斑粒子效果。</li>
+                        <li>• 功能模块：横屏自适应沉浸陪伴页，并内嵌番茄钟/计时器形成“陪伴+效率”组合。</li>
+                    </ul>
+                </article>
+
+                <article class="border border-border bg-surface p-6 rounded-2xl">
+                    <div class="text-xs uppercase tracking-[0.25em] text-primary">项目三</div>
+                    <h3 class="mt-2 text-lg font-bold">心动连连看 · 社交破冰小程序</h3>
+                    <ul class="mt-3 space-y-2 text-sm leading-7 text-subtext">
+                        <li>• 业务闭环：随机匹配 -> 双人游戏 -> 引导式聊天 -> 社区沉淀，拉动新用户并提升活跃留存。</li>
+                        <li>• 交互与原型：用 Axure 绘制首页匹配、游戏房间、复盘畅聊、社区动态四大模块。</li>
+                        <li>• 技术协同落地：借助 Cursor 及微信小程序原生+云开发，跑通匹配队列与实时房间。</li>
+                    </ul>
+                </article>
+
+                <article class="border border-border bg-surface p-6 rounded-2xl">
+                    <div class="text-xs uppercase tracking-[0.25em] text-primary">项目四</div>
+                    <h3 class="mt-2 text-lg font-bold">基于 Coze 的 AIGC 自动化测试工具</h3>
+                    <ul class="mt-3 space-y-2 text-sm leading-7 text-subtext">
+                        <li>• 用例生成智能体：从自然语言 PRD 直接输出结构化、高覆盖率测试用例。</li>
+                        <li>• 自动化工作流：实现 Excel 清洗、格式转换等数据处理自动化。</li>
+                        <li>• 价值：提升测试用例编写与数据准备效率，解决团队内部痛点。</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我 -->
+    <section id="contact" class="px-6 py-14 bg-[#0c0f14]">
+        <div class="mx-auto max-w-7xl">
+            <div class="flex items-end justify-between gap-6">
+                <div>
+                    <div class="text-xs uppercase tracking-[0.3em] text-primary">Contact</div>
+                    <h2 class="mt-3 text-3xl font-black tracking-tight">联系我</h2>
+                </div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <div class="border border-border bg-surface p-6 rounded-2xl">
+                    <h3 class="text-lg font-bold">联系方式</h3>
+                    <div class="mt-4 space-y-3 text-sm text-subtext">
+                        <div class="flex items-center justify-between gap-4 rounded-xl border border-border/60 bg-surface-high/30 px-4 py-3">
+                            <span>电话号码</span>
+                            <span class="text-text font-semibold">18758556513</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-4 rounded-xl border border-border/60 bg-surface-high/30 px-4 py-3">
+                            <span>邮箱</span>
+                            <span class="text-text font-semibold">tangyunlizb@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border border-border bg-surface p-6 rounded-2xl">
+                    <h3 class="text-lg font-bold">快速说明</h3>
+                    <ul class="mt-4 space-y-2 text-sm leading-7 text-subtext">
+                        <li>• 需求洞察与 PRD：逻辑严密可落地、验收口径清晰。</li>
+                        <li>• AI 产品能力：理解边界并转为可验证业务流程。</li>
+                        <li>• 测试与协作：保障线上回归与体验闭环。</li>
+                    </ul>
+                    <div class="mt-6 text-xs text-subtext">
+                        点击顶部“简历下载”，浏览器选择“另存为 PDF”即可导出简洁文本版。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="border-t border-border/60 bg-[#0b0d12] py-8 text-center text-xs text-subtext">
+    Tang Wanli Resume
+</footer>
+
+<!-- 打印专用的简历正文：只在打印时显示 -->
+<section id="resume-content">
+  <div class="max-w-5xl mx-auto">
+    <!-- 头部：姓名 + 求职信息 -->
+    <header>
+      <h1>唐宛丽</h1>
+      <p>求职意向：产品经理 / AI产品经理</p>
+      <div>
+        <span>电话号码：18758556513</span>
+        <span>邮箱：3043386243@qq.com</span>
+        <span>工作经验：1年以内工作经验</span>
+        <span>学历：本科</span>
+      </div>
+    </header>
+
+    <!-- 个人总结 -->
+    <section>
+      <h2>个人总结</h2>
+      <ul>
+        <li><strong>产品核心能力：</strong>具备从 0 到 1 独立负责产品全生命周期的能力，熟练掌握用户需求洞察、PRD文档撰写、Axure高保真原型设计及前后端交互逻辑规划。</li>
+        <li><strong>AI/AIGC产品实践：</strong>深耕AI应用层落地，熟悉大模型能力边界。拥有多次独立设计并落地AI产品的经验（涵盖AI图像生成、对话式Agent、工作流自动化），能将前沿技术转化为解决用户痛点的高转化率方案。</li>
+        <li><strong>复合技术背景：</strong>拥有技术支持与软件测试复合背景，能深刻理解产品底层架构与技术实现链路。在跨部门协作中沟通成本极低，能有效规避逻辑漏洞，保障产品高质量交付。</li>
+        <li><strong>用户导向思维：</strong>对 C 端年轻用户群体（社交、泛心理、娱乐）体验高度敏感，善于通过业务数据和用户反馈驱动产品持续迭代优化。</li>
+      </ul>
+    </section>
+
+    <!-- 项目经历 -->
+    <section>
+      <h2>项目经历</h2>
+
+      <article>
+        <h3>项目一：「解梦与卡罗牌」AI互动娱乐小程序（独立产品设计与落地）</h3>
+        <ul>
+          <li><strong>项目描述：</strong>针对年轻用户在情绪疏导与玄学娱乐方面的需求，打造的一款集“AI视觉化解梦”与“AI聊天智能体占卜”于一体的互动小程序。</li>
+          <li><strong>产品设计与AI接入：</strong>设计“梦境描述 → AI解析 → 梦境重现”完整业务流，接入 Doubao‑Seedream‑3.0，将自然语言梦境转为结构化心理学解析并同步生图；将卡罗牌测算重构为对话式 Chat Agent，通过 Prompt 赋予占卜师人设，引导多轮互动。</li>
+          <li><strong>项目成果：</strong>完成 UI 规划、大模型 API 选型测试到核心功能跑通全流程，验证 AIGC 在泛心理娱乐场景的应用价值。</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>项目二：“云陪伴”· 情感陪伴小程序（独立产品设计与PRD撰写）</h3>
+        <ul>
+          <li><strong>项目描述：</strong>为异地情侣、独居青年等用户提供轻量化的情感陪伴空间。</li>
+          <li><strong>产品规划与PRD：</strong>规划“上传静态照片 → 智能识别处理 → 生成沉浸式陪伴页”的极简双步操作体验并输出完整 PRD。</li>
+          <li><strong>AI 差异化处理：</strong>基于人脸/风景识别的差异化动态效果（眨眼微表情、云朵流动、光斑粒子等），赋予静态照片“生命感”。</li>
+          <li><strong>功能模块：</strong>为学习、工作场景设计横屏沉浸陪伴页，内嵌番茄钟/计时器形成“情感陪伴+效率工具”。</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>项目三：心动连连看 · 社交破冰微信小程序（独立产品设计与开发）</h3>
+        <ul>
+          <li><strong>项目描述：</strong>以“心有灵犀”双人互动小游戏为核心，集“游戏破冰 + 复盘聊天 + 社区分享”于一体，解决线上交友“开口难”。</li>
+          <li><strong>产品设计与落地：</strong>搭建“随机匹配 → 双人游戏 → 引导式聊天 → 社区沉淀”闭环，Axure 输出四大模块高保真原型；借助 Cursor 与小程序云开发独立跑通匹配队列和实时房间逻辑，并进入备案发布环节。</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>项目四：基于 Coze 的 AIGC 自动化测试工具（独立产品开发者）</h3>
+        <ul>
+          <li><strong>项目描述：</strong>面向团队测试用例编写与数据处理效率痛点的内部效率工具。</li>
+          <li><strong>产品价值：</strong>设计“测试用例生成大师”智能体，通过迭代 Prompt，将自然语言 PRD 直接转为结构化、高覆盖率测试用例；搭建自动化数据处理工作流，实现 Excel 清洗与格式转换自动化，显著提升测试数据准备效率。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 工作经历 -->
+    <section>
+      <h2>工作经历</h2>
+      <article>
+        <h3>杭州海康威视数字技术股份有限公司 | 产品技术支持（2024.11 – 2025.03）</h3>
+        <ul>
+          <li>协助产品经理进行需求调研与分析，输出核心模块 PRD，保证业务逻辑严密、无遗漏。</li>
+          <li>使用 Axure 绘制产品原型，组织功能评审，协调产品、开发、测试多方对齐。</li>
+          <li>搭建反馈收集机制，分析测试端与用户端反馈并转化为可执行优化方案。</li>
+        </ul>
+      </article>
+      <article>
+        <h3>杭州睿择健康科技有限公司 | 软件测试（2025.06 – 2026.03）</h3>
+        <ul>
+          <li>独立负责 H5 核心业务线，覆盖激活、信息完善、药品选购、福利商城等完整用户旅程，保障 5 个重要迭代高质量上线。</li>
+          <li>深入经营与运营后台管理系统（药品库、财务管理等），拆解复杂业务逻辑并沉淀测试用例体系。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 专业技能 -->
+    <section>
+      <h2>专业技能</h2>
+      <ul>
+        <li><strong>产品与设计：</strong>需求分析、PRD 撰写、竞品分析、业务流程梳理（XMind）、高保真原型设计（Axure）、用户体验路径规划（CJM）。</li>
+        <li><strong>技术与AI应用：</strong>熟悉微信小程序生态（云开发）、熟练应用 Coze 工作流搭建、Doubao / Claude 大模型API接入与 Prompt 调优、Cursor 辅助编程。</li>
+        <li><strong>测试与协作：</strong>敏捷开发流程（Agile）、Charles 抓包分析、接口联调（Apifox）。</li>
+      </ul>
+    </section>
+
+    <!-- 教育背景 -->
+    <section>
+      <h2>教育背景</h2>
+      <p>
+        <strong>浙江外国语学院 | 计算机科学与技术（本科）</strong>（2021.07 – 2025.06）
+      </p>
+    </section>
+  </div>
+</section>
+
+<script>
+  // 顶部 “简历下载” 按钮：直接调用浏览器打印（选择“另存为 PDF”即可导出）
+  (function () {
+    var btn = document.getElementById('resume-download');
+    if (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.print();
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
